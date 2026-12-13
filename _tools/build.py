@@ -193,10 +193,10 @@ def footer(L):
     T = lambda e, a: a if ar else e
     links = "".join(f'<li><a href="{pa if ar else pe}">{label}</a></li>' for (k, pe, pa), label in zip(PAGES, NAV[L]))
     if ar:
-        desc = "شركة الخزينة الريادية (KZARCO)، شركة سعودية في مجال تقنية المعلومات."
+        desc = "شركة الخزينة الريادية (KZARCO)، شركة سعودية في التقنية والتجارة."
         legal = f'<p>{ARNAME}</p><p>السجل التجاري 4030528659 · المملكة العربية السعودية · <span dir="ltr">© 2026</span></p>'
     else:
-        desc = "Al Khazina Al Riyadiyah (KZARCO), a Saudi information technology company."
+        desc = "Al Khazina Al Riyadiyah (KZARCO), a Saudi company in technology and trade."
         legal = f'<p>{ENNAME}</p><p>Commercial Registration (CR) 4030528659 · Saudi Arabia · © 2026</p>'
     return f'''<footer class="ftr"><div class="wrap">
 <div class="ftr__top"><div class="ftr__brand"><img src="/assets/img/kzarco-wordmark-white.svg" width="160" height="28" alt="KZARCO" loading="lazy"><p>{desc}</p></div>
@@ -271,10 +271,10 @@ def logo_tile(kind, ar, lazy=True):
 
 
 # ================= content shared by several pages =================
-VISION = ("To be a trusted Saudi technology company, whose products help people and businesses do more.",
-          "أن نكون شركة تقنية سعودية موثوقة، تساعد منتجاتها الأفراد والأعمال على إنجاز المزيد.")
-MISSION = ("To design, build and run our own digital products, in Arabic and English, with clarity, care and responsibility.",
-           "أن نصمّم منتجاتنا الرقمية ونبنيها وندير تشغيلها بالعربية والإنجليزية، بوضوح وعناية ومسؤولية.")
+VISION = ("To be a leading Saudi company in technology, import and trade, and in time a publicly listed one.",
+          "أن نكون شركة سعودية رائدة في التقنية والاستيراد والتجارة، وأن نصبح مع الوقت شركة مدرجة في السوق المالية.")
+MISSION = ("To build technology products, and to import and trade in the goods people need, with the discipline of a classic trading house and the speed of a technology company.",
+           "أن نبني منتجات تقنية، ونستورد السلع التي يحتاجها الناس ونتاجر بها، بانضباط بيوت التجارة العريقة وسرعة شركات التقنية.")
 VALUES = [("Integrity", "We are honest in what we say and what we do, and we keep our commitments.",
            "النزاهة", "نصدق في أقوالنا وأعمالنا، ونفي بما نلتزم به."),
           ("Excellence", "We care about the quality of every product, every page and every detail.",
@@ -301,17 +301,17 @@ def build_home(L):
     T = lambda e, a: a if ar else e
     pre = "/ar" if ar else ""
     title = T("KZARCO | Al Khazina Al Riyadiyah", "الخزينة الريادية | KZARCO")
-    desc = T("Al Khazina Al Riyadiyah (KZARCO) is a Saudi information technology company. Its products include Mrsam, an AI lab, and Casho, a live-commerce marketplace app.",
-             "شركة الخزينة الريادية (KZARCO) شركة سعودية في مجال تقنية المعلومات. من منتجاتها مرسام، مختبر الذكاء الاصطناعي، وكاشو، تطبيق سوق للتجارة بالبث المباشر.")
+    desc = T("Al Khazina Al Riyadiyah (KZARCO) is a Saudi company in technology and trade. Its products include Mrsam, an AI lab, and Casho, a live-commerce marketplace app.",
+             "شركة الخزينة الريادية (KZARCO) شركة سعودية في التقنية والتجارة. من منتجاتها مرسام، مختبر الذكاء الاصطناعي، وكاشو، تطبيق سوق للتجارة بالبث المباشر.")
     hero = f'''<section class="hero">{art("hero")}<div class="wrap"><p class="eyebrow">{T("Al Khazina Al Riyadiyah · KZARCO", "شركة الخزينة الريادية · KZARCO")}</p>
 <h1 class="display">{T("Technology for modern commerce.", "تقنية لتجارة عصرية.")}</h1>
-<p class="lead">{T("Al Khazina Al Riyadiyah is a Saudi company in information technology. Its products include Mrsam, an AI lab and software company, and Casho, a marketplace app for Saudi Arabia.", "شركة الخزينة الريادية شركة سعودية في مجال تقنية المعلومات. من منتجاتها مرسام، مختبر للذكاء الاصطناعي وشركة برمجيات، وكاشو، تطبيق سوق للمملكة العربية السعودية.")}</p>
+<p class="lead">{T("Al Khazina Al Riyadiyah is a Saudi company that combines technology and trade. Its products include Mrsam, an AI lab and software company, and Casho, a marketplace app for Saudi Arabia. Its planned trading activities cover many sectors, subject to approval.", "شركة الخزينة الريادية شركة سعودية تجمع بين التقنية والتجارة. من منتجاتها مرسام، مختبر للذكاء الاصطناعي وشركة برمجيات، وكاشو، تطبيق سوق للمملكة العربية السعودية. وتغطي أنشطتها التجارية المخطط لها قطاعات عديدة، رهنًا بالموافقة.")}</p>
 <p class="btns"><a class="btn btn--primary" href="{pre}/businesses/">{T("Our businesses", "أعمالنا")}</a><a class="btn" href="{pre}/contact/">{T("Contact us", "تواصل معنا")}</a></p></div></section>'''
 
     fl = [(T("Commercial Registration", "السجل التجاري"), '<span class="num" dir="ltr">4030528659</span>' + ic("seal", "ic seal")),
           (T("Legal form", "الشكل القانوني"), T("One-person company", "شركة شخص واحد")),
           (T("Headquartered in", "المقر الرئيسي"), T("Saudi Arabia", "المملكة العربية السعودية")),
-          (T("Sector", "القطاع"), T("Information technology", "تقنية المعلومات"))]
+          (T("Registered sector", "القطاع المقيد"), T("Information technology", "تقنية المعلومات"))]
     facts = ('<section class="facts"><div class="wrap"><dl class="facts__g">'
              + "".join(f'<div class="rv"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in fl) + '</dl></div></section>')
 
@@ -391,9 +391,9 @@ def build_about(L):
                T("Al Khazina Al Riyadiyah (KZARCO) is the parent company of Mrsam and Casho.", "شركة الخزينة الريادية (KZARCO) هي الشركة الأم لمرسام وكاشو."))
 
     who = sec(T("Who we are", "من نحن"), "", raw=T(
-        "<p>Al Khazina Al Riyadiyah Information Technology Company is a Saudi company registered under commercial registration 4030528659. KZARCO is its short brand name. The company works in software, artificial intelligence and data, and it is the parent company of Mrsam and Casho.</p>"
+        "<p>Al Khazina Al Riyadiyah Information Technology Company is a Saudi company registered under commercial registration 4030528659. KZARCO is its short brand name. The company works in software, artificial intelligence and data, plans to grow in import and trade across many sectors subject to approval, and is the parent company of Mrsam and Casho.</p>"
         "<p>We build and back products. We design, build and run our own, and we describe our work plainly: what we do today, what we plan, and what still depends on approval.</p>",
-        "<p>شركة الخزينة الريادية لتقنية المعلومات شركة سعودية مسجلة بالسجل التجاري رقم 4030528659، واسمها المختصر KZARCO. تعمل الشركة في البرمجيات والذكاء الاصطناعي والبيانات، وهي الشركة الأم لمرسام وكاشو.</p>"
+        "<p>شركة الخزينة الريادية لتقنية المعلومات شركة سعودية مسجلة بالسجل التجاري رقم 4030528659، واسمها المختصر KZARCO. تعمل الشركة في البرمجيات والذكاء الاصطناعي والبيانات، وتخطط للتوسع في الاستيراد والتجارة في قطاعات عديدة رهنًا بالموافقة، وهي الشركة الأم لمرسام وكاشو.</p>"
         "<p>نبني المنتجات وندعمها: نصمّم منتجاتنا ونبنيها وندير تشغيلها بأنفسنا، ونتحدث عن عملنا بوضوح: ما نقوم به اليوم، وما نخطط له، وما يتوقف على الموافقة.</p>"), sid="who")
 
     name = sec(T("The name", "معنى الاسم"), "", raw=T(
@@ -409,11 +409,11 @@ def build_about(L):
             f'<p>{mark_txt}</p></div></div></div></div></div></section>')
 
     vision = sec(T("Vision", "الرؤية"), "", raw=T(
-        f'<p class="stmt">{VISION[0]}</p><p>We aim to build products that are useful, dependable and pleasant to use, and to earn trust through the way we work.</p>',
-        f'<p class="stmt">{VISION[1]}</p><p>نطمح إلى بناء منتجات نافعة يُعتمد عليها ويسهل استخدامها، وإلى كسب الثقة من خلال طريقة عملنا.</p>'), sid="vision")
+        f'<p class="stmt">{VISION[0]}</p><p>We aim to build a diversified group: technology products on one side, and the import and trade of everyday goods on the other, both held to the same standards of quality, honesty and service. Our long-term ambition is to become a publicly listed company, when the business is ready.</p>',
+        f'<p class="stmt">{VISION[1]}</p><p>نطمح إلى بناء مجموعة متنوعة: منتجات تقنية من جهة، واستيراد السلع اليومية والتجارة بها من جهة أخرى، وكلاهما بمعايير واحدة من الجودة والأمانة وخدمة العميل. وطموحنا بعيد المدى أن نصبح شركة مدرجة في السوق المالية حين يكون العمل مهيأً لذلك.</p>'), sid="vision")
     mission = sec(T("Mission", "الرسالة"), "", raw=T(
-        f'<p class="stmt">{MISSION[0]}</p><p>We also back the products and ideas that move business forward, and we hold ourselves to a simple standard: say what we do, and do what we say.</p>',
-        f'<p class="stmt">{MISSION[1]}</p><p>وندعم كذلك المنتجات والأفكار التي تدفع الأعمال إلى الأمام، ونلزم أنفسنا بمعيار بسيط: أن نقول ما نعمل، وأن نعمل ما نقول.</p>'), sid="mission")
+        f'<p class="stmt">{MISSION[0]}</p><p>We run our own digital products in Arabic and English, and we plan to grow our trading activities across the sectors on our activities page, subject to Ministry of Commerce approval and applicable licences. We hold ourselves to a simple standard: say what we do, and do what we say.</p>',
+        f'<p class="stmt">{MISSION[1]}</p><p>ندير منتجاتنا الرقمية بالعربية والإنجليزية، ونخطط لتوسيع نشاطنا التجاري في القطاعات المعروضة في صفحة الأنشطة، رهنًا بموافقة وزارة التجارة والتراخيص اللازمة. ونلزم أنفسنا بمعيار بسيط: أن نقول ما نعمل، وأن نعمل ما نقول.</p>'), sid="mission")
 
     vrows = "".join(f'<li class="rv"><span class="n">{i:02d}</span><h3>{T(a, c)}</h3><p>{T(b, d)}</p></li>' for i, (a, b, c, d) in enumerate(VALUES, 1))
     values = sec(T("Values", "القيم"), T("Five values guide how we decide and how we treat the people we work with.", "خمس قيم توجّه قراراتنا وطريقة تعاملنا مع من نعمل معهم."),
@@ -578,7 +578,7 @@ for k, pe, pa in PAGES:
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
 (OUT / "llms.txt").write_text(f'''# KZARCO (Al Khazina Al Riyadiyah / الخزينة الريادية)
 
-> Al Khazina Al Riyadiyah Information Technology Company (شركة الخزينة الريادية لتقنية المعلومات) is a Saudi information technology company, brand name KZARCO, commercial registration 4030528659. Its products are Mrsam (مرسام), an AI lab and software company, and Casho (كاشو), an online marketplace for Saudi Arabia with a shop, reels, live shows, auctions and trades.
+> Al Khazina Al Riyadiyah Information Technology Company (شركة الخزينة الريادية لتقنية المعلومات) is a Saudi company in technology and trade, brand name KZARCO, commercial registration 4030528659. Its products are Mrsam (مرسام), an AI lab and software company, and Casho (كاشو), an online marketplace for Saudi Arabia with a shop, reels, live shows, auctions and trades.
 
 Website: https://kzarco.com (English) and https://kzarco.com/ar/ (Arabic). Contact: {EMAIL}.
 

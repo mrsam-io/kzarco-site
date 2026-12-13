@@ -159,8 +159,8 @@ main{counter-reset:sec}
 .sec__b .plain{max-width:65ch}
 .cards{display:grid;gap:var(--gutter);grid-template-columns:1fr;margin-top:var(--s4)}
 .card{position:relative;background:var(--surface);border:1px solid var(--rule);padding:var(--s4);transition:translate 200ms,border-color 200ms}
-.card::before,.secidx li::before{content:"";position:absolute;inset:-1px -1px auto;height:2px;background:var(--accent);transform:scaleX(.12);transform-origin:var(--o) 50%;transition:transform 200ms}
-.card:hover::before,.secidx li:hover::before,.secidx li:focus-within::before{transform:scaleX(1)}
+.card::before{content:"";position:absolute;inset:-1px -1px auto;height:2px;background:var(--accent);transform:scaleX(.12);transform-origin:var(--o) 50%;transition:transform 200ms}
+.card:hover::before{transform:scaleX(1)}
 .cards--2 .card:hover{translate:0 -4px;border-color:var(--ibd)}
 .card>.ib{margin-bottom:var(--s3)}
 .cards--2 .card a::after{content:"\2192";display:inline-block;margin-inline-start:8px;text-decoration:none;transition:transform 200ms}
