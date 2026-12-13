@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = "http://localhost:8765"
+BASE = os.environ.get("KZ_BASE", "http://localhost:8765")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SHOTS = pathlib.Path(os.environ.get("SHOTS") or (pathlib.Path(tempfile.gettempdir()) / "kz-shots"))
 SHOTS.mkdir(parents=True, exist_ok=True)
@@ -107,9 +107,9 @@ with sync_playwright() as p:
                             json.loads(j)
                             if not ar and AR_RE.search(j): fail(f"{tag}: Arabic in EN JSON-LD")
                         except Exception as e: fail(f"{tag}: bad JSON-LD {e}")
-                    # scripts: only /assets/theme.js, the inline theme snippet and JSON-LD
+                    # scripts: only /assets/theme.js, /assets/reveal.js, the inline theme snippet and JSON-LD
                     for s in pg.evaluate("[...document.querySelectorAll('script')].map(s=>[s.type,s.getAttribute('src'),s.textContent])"):
-                        ok = s[0] == "application/ld+json" or s[1] == "/assets/theme.js" or (not s[1] and "kz-theme" in s[2])
+                        ok = s[0] == "application/ld+json" or s[1] in ("/assets/theme.js", "/assets/reveal.js") or (not s[1] and "kz-theme" in s[2])
                         if not ok: fail(f"{tag}: unexpected script {s}")
                     txt = pg.evaluate("document.body.innerText")
                     m = re.search(r"TODO|TBD|lorem|placeholder|\[|\]|XXX", txt, re.I)

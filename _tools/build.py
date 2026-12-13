@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Generates the static KZARCO site. Run from anywhere: python3 _tools/build.py (writes into the repo root).
-import json, html, pathlib
+import json, html, pathlib, re
 
 OUT = pathlib.Path(__file__).resolve().parent.parent
 GEN = pathlib.Path(__file__).resolve().parent
@@ -9,7 +9,6 @@ BUILD_DATE = "2026-12-13"
 EMAIL = "support@kzarco.com"
 E = lambda s: html.escape(s, quote=True)
 
-SLASH = '<svg class="slash" viewBox="207 0 425 237" aria-hidden="true" focusable="false"><path d="M421.51 0L631.26 0L401.34 236.97L207.73 236.97Z"/></svg>'
 ARNAME = "شركة الخزينة الريادية لتقنية المعلومات (شخص واحد)"
 ENNAME = "Al Khazina Al Riyadiyah Information Technology Company (One-Person)"
 
@@ -66,6 +65,64 @@ NAV = {"en": ["Home", "About", "Our businesses", "Activities", "Contact"],
 SUN = '<svg class="ti ti-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>'
 MOON = '<svg class="ti ti-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
 
+# ---------- line icons: 24px grid, stroke/caps/joins set in CSS; a page's sprite holds only the icons it uses ----------
+ICONS = {
+    "code": "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
+    "chip": "M6 6h12v12H6zM10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4",
+    "database": "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+    "store": "M3 9l2-5h14l2 5zM5 9v11h14V9M10 20v-6h4v6",
+    "bag": "M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2",
+    "tools": "M13 3l8 8-3 3-8-8zM12 9l-8 8v3h3l8-8",
+    "plug": "M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5",
+    "pipe": "M3 5h16v16M3 11h10v10M3 3v10M11 21h10",
+    "device": "M7 2h10v20H7zM11 18h2",
+    "wheel": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v6M12 15v6M3 12h6M15 12h6",
+    "shirt": "M9 3L3 6l2 4 3-1v12h8V9l3 1 2-4-6-3c0 1.5-1.5 3-3 3S9 4.5 9 3z",
+    "book": "M3 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H3zM21 4h-7a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7z",
+    "printer": "M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6z",
+    "leaf": "M5 19C5 10 11 4 20 4c0 9-5 15-15 15zM5 19l8-8",
+    "box": "M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10",
+    "link": "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+    "arrow": "M7 17L17 7M8 7h9v9",
+    "seal": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM11 9.5h3l-1.5 5h-3z",
+}
+# The brand slash (K parallelogram, ~48 degrees) as a reusable symbol for the decorative line art.
+SLASH_SYM = '<symbol id="s-slash" viewBox="0 0 424 237" overflow="visible"><path d="M213.8 0h209.7L193.6 237H0z" vector-effect="non-scaling-stroke"/></symbol>'
+SEC_ICON = {"R": "chip", "P1": "code", "P2": "bag", "P3": "database", "P4": "plug", "P5": "device", "P6": "wheel",
+            "P7": "shirt", "P8": "book", "P9": "printer", "P10": "leaf"}
+
+
+def ic(name, cls="ic"):
+    return f'<svg class="{cls}" width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-{name}"/></svg>'
+
+
+def ib(name):
+    return f'<span class="ib">{ic(name)}</span>'
+
+
+def sprite(body):
+    used = sorted(set(re.findall(r'href="#i-([a-z]+)"', body)))
+    syms = "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24"><path d="{ICONS[n]}"/></symbol>' for n in used)
+    if 'href="#s-slash"' in body:
+        syms += SLASH_SYM
+    return f'<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">{syms}</svg>' if syms else ""
+
+
+def art(kind):
+    """Decorative line art (inline SVG, aria-hidden). `hero` is the composed graphic; the others are single slashes."""
+    u = lambda cls, x, y, w: f'<use class="{cls}" href="#s-slash" x="{x}" y="{y}" width="{w}" height="{round(w * 237 / 424)}"/>'
+    if kind == "hero":
+        return ('<svg class="hart" viewBox="0 0 600 520" aria-hidden="true" focusable="false">'
+                + u("a-fill", 210, 30, 380) + u("a-line", 150, 120, 380) + u("a-solid", 372, 300, 150) + u("a-dash", 40, 250, 300)
+                + '<path class="a-route" d="M40 460L150 332L322 332L408 190L530 120"/>'
+                + '<path class="a-mark" d="M96 72v16M88 80h16M508 436v16M500 444h16M300 470v10M295 475h10"/>'
+                + '<circle class="a-ring" cx="408" cy="190" r="16"/>'
+                + ''.join(f'<circle class="a-node" cx="{x}" cy="{y}" r="5"/>' for x, y in ((40, 460), (150, 332), (322, 332), (408, 190), (530, 120)))
+                + '<circle class="a-dot" cx="408" cy="190" r="5"/></svg>')
+    if kind == "phead":
+        return f'<svg class="art art--ph" viewBox="0 0 424 237" aria-hidden="true" focusable="false">{u("a-line", 0, 0, 424)}</svg>'
+    return f'<svg class="art art--cta" viewBox="0 0 424 237" aria-hidden="true" focusable="false">{u("a-line", 0, 0, 424)}</svg>'
+
 
 def head(L, key, title, desc, path_en, path_ar, ld=None, noindex=False, og_alt=None):
     ar = L == "ar"
@@ -102,6 +159,7 @@ def head(L, key, title, desc, path_en, path_ar, ld=None, noindex=False, og_alt=N
     h.append(f'<script>{THEME_INLINE}</script>')
     h.append('<link rel="stylesheet" href="/assets/css/site.css">')
     h.append('<script src="/assets/theme.js" defer></script>')
+    h.append('<script src="/assets/reveal.js" defer></script>')
     if ld:
         h.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + '</script>')
     h.append('</head>')
@@ -162,12 +220,17 @@ def write(path, text):
 def page(L, key, title, desc, main, ld=None):
     pe, pa = [(e, a) for k, e, a in PAGES if k == key][0]
     other = pe if L == "ar" else pa
-    write(pa if L == "ar" else pe, head(L, key, title, desc, pe, pa, ld) + "\n" + header(L, key, other)
+    hdr = header(L, key, other)
+    body = hdr + "\n<main id=\"main\">\n" + main + "\n</main>\n" + footer(L)
+    write(pa if L == "ar" else pe, head(L, key, title, desc, pe, pa, ld) + "\n" + hdr.replace("<body>\n", "<body>\n" + sprite(body) + "\n", 1)
           + "\n<main id=\"main\">\n" + main + "\n</main>\n" + footer(L))
 
 
 def phead(L, eyebrow, h1, lead):
-    return (f'<section class="phead"><div class="wrap">{SLASH}<div class="phead__t"><p class="eyebrow">{eyebrow}</p>'
+    ar = L == "ar"
+    crumb = (f'<nav class="eyebrow crumb" aria-label="{"مسار التنقل" if ar else "Breadcrumb"}"><a href="{"/ar/" if ar else "/"}">{NAV[L][0]}</a>'
+             f'<span aria-current="page">{eyebrow}</span></nav>')
+    return (f'<section class="phead">{art("phead")}<div class="wrap"><div class="phead__t">{crumb}'
             f'<h1>{h1}</h1><p class="lead">{lead}</p></div></div></section>')
 
 
@@ -180,16 +243,18 @@ def sec(h2, intro="", body="", sid="", raw=""):
 
 
 def cards(items, cls=""):
-    return f'<div class="cards {cls}">' + "".join(f'<div class="card">{c}</div>' for c in items) + "</div>"
+    return f'<div class="cards {cls}">' + "".join(f'<div class="card rv">{c}</div>' for c in items) + "</div>"
 
 
 def pillars(items, cls=""):
     """Numbered short statements: items = [(title, text)]."""
     return (f'<ol class="pillars {cls}">' + "".join(
-        f'<li><span class="n">{i:02d}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(items, 1)) + "</ol>")
+        f'<li class="rv"><span class="n">{i:02d}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(items, 1)) + "</ol>")
 
 
-def plain(items):
+def plain(items, icons=None):
+    if icons:
+        return '<ul class="plain plain--ic">' + "".join(f'<li>{ib(n)}<span>{i}</span></li>' for i, n in zip(items, icons)) + "</ul>"
     return '<ul class="plain">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 
 
@@ -238,10 +303,17 @@ def build_home(L):
     title = T("KZARCO | Al Khazina Al Riyadiyah", "الخزينة الريادية | KZARCO")
     desc = T("Al Khazina Al Riyadiyah (KZARCO) is a Saudi information technology company. Its products include Mrsam, an AI lab, and Casho, a live-commerce marketplace app.",
              "شركة الخزينة الريادية (KZARCO) شركة سعودية في مجال تقنية المعلومات. من منتجاتها مرسام، مختبر الذكاء الاصطناعي، وكاشو، تطبيق سوق للتجارة بالبث المباشر.")
-    hero = f'''<section class="hero">{SLASH}<div class="wrap"><p class="eyebrow">{T("Al Khazina Al Riyadiyah · KZARCO", "شركة الخزينة الريادية · KZARCO")}</p>
-<h1 class="display">{T("We build and back products that move business forward.", "نبني وندعم منتجات تدفع الأعمال إلى الأمام.")}</h1>
+    hero = f'''<section class="hero">{art("hero")}<div class="wrap"><p class="eyebrow">{T("Al Khazina Al Riyadiyah · KZARCO", "شركة الخزينة الريادية · KZARCO")}</p>
+<h1 class="display">{T("Technology for modern commerce.", "تقنية لتجارة عصرية.")}</h1>
 <p class="lead">{T("Al Khazina Al Riyadiyah is a Saudi company in information technology. Its products include Mrsam, an AI lab and software company, and Casho, a marketplace app for Saudi Arabia.", "شركة الخزينة الريادية شركة سعودية في مجال تقنية المعلومات. من منتجاتها مرسام، مختبر للذكاء الاصطناعي وشركة برمجيات، وكاشو، تطبيق سوق للمملكة العربية السعودية.")}</p>
 <p class="btns"><a class="btn btn--primary" href="{pre}/businesses/">{T("Our businesses", "أعمالنا")}</a><a class="btn" href="{pre}/contact/">{T("Contact us", "تواصل معنا")}</a></p></div></section>'''
+
+    fl = [(T("Commercial Registration", "السجل التجاري"), '<span class="num" dir="ltr">4030528659</span>' + ic("seal", "ic seal")),
+          (T("Legal form", "الشكل القانوني"), T("One-person company", "شركة شخص واحد")),
+          (T("Headquartered in", "المقر الرئيسي"), T("Saudi Arabia", "المملكة العربية السعودية")),
+          (T("Sector", "القطاع"), T("Information technology", "تقنية المعلومات"))]
+    facts = ('<section class="facts"><div class="wrap"><dl class="facts__g">'
+             + "".join(f'<div class="rv"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in fl) + '</dl></div></section>')
 
     vm = (f'<section class="vm"><div class="wrap"><div class="vm__g">'
           f'<div><h2 class="lbl">{T("Our vision", "رؤيتنا")}</h2><p class="stmt">{T(*VISION)}</p></div>'
@@ -263,10 +335,10 @@ def build_home(L):
          ("Our own products", "We design, build and run products under our own names.", "منتجاتنا الخاصة", "نصمم منتجاتنا ونبنيها وندير تشغيلها بأسمائها الخاصة."),
          ("Commerce", "Casho connects buyers and sellers in Saudi Arabia, with payments held until the order arrives.", "التجارة",
           "يجمع كاشو البائعين والمشترين في المملكة، ويُحفظ المبلغ حتى يصل الطلب.")]
-    what = sec(T("What we do", "ماذا نعمل"), "", cards([f"<h3>{T(a, c)}</h3><p>{T(b, d)}</p>" for a, b, c, d in w], "cards--3"))
+    what = sec(T("What we do", "ماذا نعمل"), "", cards([f"{ib(i)}<h3>{T(a, c)}</h3><p>{T(b, d)}</p>" for (a, b, c, d), i in zip(w, ("chip", "tools", "store"))], "cards--3"))
 
     idx = '<ul class="secidx">' + "".join(
-        f'<li><h3><a href="{pre}/activities/#{s[1]}">{T(s[2], s[3])}</a></h3><p>{T(s[4], s[5])}</p></li>' for s in SECTORS) + "</ul>"
+        f'<li class="rv">{ib(SEC_ICON[s[0]])}<div><h3><a href="{pre}/activities/#{s[1]}">{T(s[2], s[3])}</a></h3><p>{T(s[4], s[5])}</p></div></li>' for s in SECTORS) + "</ul>"
     sectors = sec(T("Sectors", "القطاعات"),
                   T("The activities in our commercial registration and those we plan to add, grouped by sector. Planned activities are subject to Ministry of Commerce approval and applicable licences.",
                     "الأنشطة المقيدة في سجلنا التجاري والأنشطة التي نخطط لإضافتها، مرتبة حسب القطاع. وتخضع الأنشطة المخطط لها لموافقة وزارة التجارة وللتراخيص اللازمة."),
@@ -285,9 +357,9 @@ def build_home(L):
 <p class="more"><a href="{pre}/activities/">{T("View activities", "عرض الأنشطة")}</a></p>'''
     record = sec(T("Company record", "بيانات الشركة"), "", rec)
 
-    cta = (f'<section class="cta"><div class="wrap"><div class="cta__g"><div><h2>{T("Partner with us", "كن شريكًا لنا")}</h2>'
+    cta = (f'<section class="cta">{art("cta")}<div class="wrap"><div class="cta__g"><div><h2>{T("Partner with us", "كن شريكًا لنا")}</h2>'
            f'<p>{T("We welcome conversations with partners, investors and anyone who shares our aim of building useful technology in Saudi Arabia.", "نرحّب بالحوار مع الشركاء والمستثمرين وكل من يشاركنا هدف بناء تقنية نافعة في المملكة العربية السعودية.")}</p></div>'
-           f'<p class="btns"><a class="btn" href="{pre}/contact/">{T("Start a conversation", "ابدأ المحادثة")}</a></p></div></div></section>')
+           f'<p class="btns"><a class="btn btn--primary" href="{pre}/contact/">{T("Start a conversation", "ابدأ المحادثة")}</a></p></div></div></section>')
 
     if ar:
         ld = {"@context": "https://schema.org", "@graph": [
@@ -305,7 +377,7 @@ def build_home(L):
              "identifier": {"@type": "PropertyValue", "propertyID": "Commercial Registration", "value": "4030528659"},
              "brand": [{"@type": "Brand", "name": "Mrsam", "url": "https://mrsam.io/"}, {"@type": "Brand", "name": "Casho", "url": "https://appcasho.com/"}]},
             {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "KZARCO", "publisher": {"@id": BASE + "/#org"}, "inLanguage": ["en", "ar"]}]}
-    page(L, "home", title, desc, hero + vm + biz + what + sectors + values + how + record + cta, ld)
+    page(L, "home", title, desc, hero + facts + vm + biz + what + sectors + values + how + record + cta, ld)
 
 
 def build_about(L):
@@ -343,7 +415,7 @@ def build_about(L):
         f'<p class="stmt">{MISSION[0]}</p><p>We also back the products and ideas that move business forward, and we hold ourselves to a simple standard: say what we do, and do what we say.</p>',
         f'<p class="stmt">{MISSION[1]}</p><p>وندعم كذلك المنتجات والأفكار التي تدفع الأعمال إلى الأمام، ونلزم أنفسنا بمعيار بسيط: أن نقول ما نعمل، وأن نعمل ما نقول.</p>'), sid="mission")
 
-    vrows = "".join(f'<li><span class="n">{i:02d}</span><h3>{T(a, c)}</h3><p>{T(b, d)}</p></li>' for i, (a, b, c, d) in enumerate(VALUES, 1))
+    vrows = "".join(f'<li class="rv"><span class="n">{i:02d}</span><h3>{T(a, c)}</h3><p>{T(b, d)}</p></li>' for i, (a, b, c, d) in enumerate(VALUES, 1))
     values = sec(T("Values", "القيم"), T("Five values guide how we decide and how we treat the people we work with.", "خمس قيم توجّه قراراتنا وطريقة تعاملنا مع من نعمل معهم."),
                  f'<ol class="vlist">{vrows}</ol>', sid="values")
 
@@ -382,11 +454,11 @@ def build_businesses(L):
         "<p>KZARCO هي الشركة الأم لمرسام وكاشو. ومرسام هو مختبر الذكاء الاصطناعي وشركة البرمجيات التي تبني كاشو وتديره، وكاشو هو السوق الذي يستخدمه الناس.</p>"
         "<p>ولكل منتج اسمه وشعاره وموقعه الخاص، وتبقى KZARCO الشركة التي تقف خلفها.</p>"))
 
-    def panel(pid, name, kind, lead, what, who, diff, link_url, link_txt):
+    def panel(pid, name, kind, lead, what, who, diff, link_url, link_txt, icons):
         h3 = lambda t: f"<h3>{t}</h3>"
         return (f'<section class="biz" id="{pid}"><div class="wrap"><div class="grid"><div class="biz__n"><h2>{name}</h2>{logo_tile(kind, ar)}</div>'
                 f'<div class="biz__b"><p class="lead">{lead}</p>{h3(T("What it is", "ما هو"))}<p>{what}</p>{h3(T("Who it serves", "لمن يعمل"))}<p>{who}</p>'
-                f'{h3(T("What makes it different", "ما الذي يميّزه"))}{plain(diff)}'
+                f'{h3(T("What makes it different", "ما الذي يميّزه"))}{plain(diff, icons)}'
                 f'<p><a class="ext" href="{link_url}" rel="noopener">{link_txt}</a></p></div></div></div></section>')
 
     p1 = panel("mrsam", T("Mrsam", "مرسام"), "mrsam",
@@ -399,7 +471,7 @@ def build_businesses(L):
                [T("It designs, builds and runs each product itself, from the first idea to the app store.", "يصمم كل منتج ويبنيه ويديره بنفسه، من أول فكرة إلى متجر التطبيقات."),
                 T("AI is applied inside real products: search, pricing, writing and safety checks.", "يُوظَّف الذكاء الاصطناعي داخل منتجات حقيقية: بحث وتسعير وكتابة وفحص أمان."),
                 T("Its first product is Casho, which it builds and runs.", "أول منتجاته كاشو، وهو يبنيه ويديره.")],
-               "https://mrsam.io/ar/" if ar else "https://mrsam.io/", T("Visit mrsam.io", "زيارة موقع مرسام"))
+               "https://mrsam.io/ar/" if ar else "https://mrsam.io/", T("Visit mrsam.io", "زيارة موقع مرسام"), ("code", "chip", "bag"))
     p2 = panel("casho", T("Casho", "كاشو"), "casho",
                T("Casho is an online marketplace for Saudi Arabia, built and run by Mrsam.", "كاشو سوق إلكتروني للمملكة العربية السعودية، بناه مرسام ويديره."),
                T("One marketplace with a shop, reels, live shows, auctions and trades.", "سوق واحد فيه متجر وريلز وبثوث مباشرة ومزادات ومبادلة."),
@@ -409,7 +481,7 @@ def build_businesses(L):
                 T("Payments are held until the order arrives, or can be paid in installments with Tamara.", "المبلغ محفوظ حتى يصل الطلب، أو يمكن الدفع بالتقسيط مع تمارا."),
                 T("Available in Arabic and English.", "متاح بالعربية والإنجليزية."),
                 T("An iPhone app, coming soon to the App Store.", "تطبيق للآيفون، قريبًا على متجر تطبيقات آبل.")],
-               "https://appcasho.com/", T("Visit appcasho.com", "زيارة موقع كاشو"))
+               "https://appcasho.com/", T("Visit appcasho.com", "زيارة موقع كاشو"), ("store", "chip", "box", "book", "device"))
     page(L, "businesses", title, desc, ph + rel + p1 + p2)
 
 
@@ -422,11 +494,11 @@ def build_activities(L):
     ph = phead(L, T("Activities", "الأنشطة"), T("Our activities.", "أنشطتنا."), T("Our commercial activities, listed by sector.", "أنشطتنا التجارية، مرتبة حسب القطاع."))
     nm = lambda s: T(s[2], s[3])
     jump = (f'<nav class="jump" aria-label="{T("Sectors", "القطاعات")}"><div class="wrap"><ul>'
-            + "".join(f'<li><a href="#{s[1]}">{E(nm(s))}</a></li>' for s in SECTORS) + '</ul></div></nav>')
+            + "".join(f'<li><a href="#{s[1]}">{ic(SEC_ICON[s[0]])}{E(nm(s))}</a></li>' for s in SECTORS) + '</ul></div></nav>')
 
     def block(s, tag="h3"):
         items = "".join(f"<li>{E(a[2] if ar else a[3])}</li>" for a in ACTS if a[0] == s[0])
-        return f'<{tag} class="grp">{E(nm(s))}</{tag}><p class="gdesc">{T(s[4], s[5])}</p><ul class="alist">{items}</ul>'
+        return f'<{tag} class="grp">{ib(SEC_ICON[s[0]])}<span>{E(nm(s))}</span></{tag}><p class="gdesc">{T(s[4], s[5])}</p><ul class="alist">{items}</ul>'
 
     tag_r = T('<span class="tag tag--reg">Registered</span>', '<span class="tag tag--reg">مقيد</span>')
     tag_p = T('<span class="tag tag--plan">Planned</span>', '<span class="tag tag--plan">مخطط</span>')
@@ -459,7 +531,7 @@ def build_contact(L):
               (T("Business enquiries", "الاستفسارات التجارية"),
                T("For questions about our products and activities, or about working together, write to us at the same address.",
                  "للاستفسار عن منتجاتنا وأنشطتنا، أو عن إمكانية العمل معًا، راسلنا على العنوان نفسه."))]
-    cs = cards([f"<h3>{a}</h3><p>{b}</p><p>{mail}</p>" for a, b in blocks], "cards--3")
+    cs = cards([f"{ib(i)}<h3>{a}</h3><p>{b}</p><p>{mail}</p>" for (a, b), i in zip(blocks, ("link", "printer", "bag"))], "cards--3")
     topics = sec(T("Enquiries", "الاستفسارات"), T("All enquiries go to one address and are sorted by topic.", "تصل جميع الاستفسارات إلى عنوان واحد، ويجري توجيهها بحسب موضوعها."), cs)
     include = sec(T("What to include in your message", "ما الذي تضمّنه رسالتك"), "", raw=plain([
         T("Your name and the organisation you represent, if any.", "اسمك والجهة التي تمثّلها، إن وُجدت."),
