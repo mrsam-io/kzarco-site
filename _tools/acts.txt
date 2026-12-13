@@ -1,0 +1,72 @@
+R|1|نشر البرامج الجاهزة|Ready-made software publishing
+R|2|تقنيات الذكاء الاصطناعي|AI technologies
+R|3|تقنيات البيانات الضخمة وعلم وتحليل البيانات|Big data and data analytics
+P1|4|تطوير التطبيقات|Application development
+P1|5|تصميم وبرمجة البرمجيات الخاصة|Design and programming of custom software
+P1|6|تطوير الألعاب الإلكترونية|Game development
+P1|7|تحليل النظم|Systems analysis
+P1|8|تقنيات الواقع الافتراضي والمعزز|VR and AR technologies
+P1|9|تقنيات الروبوت|Robotics technologies
+P1|10|البحث والتطوير في مجال الهندسة والتكنولوجيا|Research and development in engineering and technology
+P1|11|أنظمة التشغيل|Operating systems software
+P1|12|النشر الإلكتروني|Electronic publishing
+P1|13|الكتب المسموعة|Audiobooks
+P1|14|التدريب الإلكتروني|E-training
+P1|15|أفلام وبرامج الفيديو|Video and film production
+P2|16|البيع بالتجزئة للوكلاء بالعمولة بدون محلات|Retail by commission agents without shops
+P2|17|الدلالين وسماسرة المزادات لجميع السلع|Brokers and auction brokers, all goods
+P2|18|المزادات في غير المحلات|Auctions outside shops
+P2|19|تقديم خدمات تسويقية نيابةً عن الغير|Marketing services on behalf of others
+P3|20|أنشطة الاستشارات في مجال الحاسب الآلي|Computer consultancy
+P3|21|أنشطة الاستشارات في مجال الاتصالات وتقنية المعلومات|Telecom and IT consultancy
+P3|22|تقديم خدمات الدعم والصيانة التقنية|Technical support and maintenance
+P3|23|تصميم واجهة وتجربة المستخدم|UI and UX design
+P3|24|الأمن السيبراني|Cybersecurity
+P3|25|إدارة الخدمات التقنية|IT service management
+P3|26|التسجيل لتقديم خدمات الحوسبة السحابية|Cloud computing services
+P3|27|إقامة البنية الأساسية لاستضافة المواقع على الشبكة وخدمات تجهيز البيانات|Web hosting and data processing infrastructure
+P4|28|البيع بالتجزئة للأدوات الكهربائية وتمديداتها|Retail of electrical tools and fittings
+P4|29|البيع بالتجزئة للأدوات الصحية وتمديداتها|Retail of sanitary ware and fittings
+P4|30|البيع بالتجزئة للأنابيب المعدنية والحديدية|Retail of metal and iron pipes
+P4|31|البيع بالتجزئة للخرداوات المعدنية وعدد وأدوات النجارة والحدادة|Retail of hardware and hand tools
+P4|32|البيع بالتجزئة للثريات والنجف والسلع المستخدمة في الإضاءة ومستلزماتها|Retail of chandeliers and lighting
+P4|33|بيع كابلات كهربائية واتصالات|Electrical and communications cables
+P4|34|بيع معدات ضخ المياه|Water pumping equipment
+P4|35|بيع أجهزة ومعدات ومستلزمات تنقية المياه بالتجزئة|Water filtration equipment
+P4|36|البيع بالتجزئة للمولدات الكهربائية ولوازمها|Electric generators and supplies
+P4|37|البيع بالتجزئة للأصباغ والطلاء والورنيش والمواد اللاصقة|Paints, varnish and adhesives
+P4|38|البيع بالتجزئة لمواد البناء|Building materials
+P5|39|البيع بالتجزئة لأجهزة الهواتف النقالة|Retail of mobile phones
+P5|40|البيع بالتجزئة في إكسسوارات الهواتف النقالة|Mobile phone accessories
+P5|41|البيع بالتجزئة لقطع غيار الهواتف النقالة|Mobile phone spare parts
+P5|42|البيع بالتجزئة للحواسيب وملحقاتها (يشمل الطابعات وأحبارها)|Computers and accessories, including printers and ink
+P5|43|البيع بالتجزئة للأجهزة الإلكترونية والكهربائية المنزلية|Household electronic and electrical appliances
+P5|44|البيع بالتجزئة لأجهزة الاستقبال التلفزيوني|TV receivers
+P5|45|البيع بالتجزئة لمعدات الراديو والتلفزيون|Radio and TV equipment
+P5|46|البيع بالتجزئة للمعدات السمعية والصوتية|Audio equipment
+P5|47|البيع بالتجزئة لألعاب الفيديو وبرامجها وملحقاتها|Video games and accessories
+P5|48|البيع بالتجزئة لقطع الغيار الخاصة بأجهزة التكييف والتبريد|AC and cooling spare parts
+P6|49|البيع بالجملة والتجزئة لقطع الغيار الجديدة للسيارات وتوابعها (وتشمل زينة السيارات)|New car spare parts and accessories (wholesale and retail)
+P6|50|البيع بالتجزئة للزيوت والتشحيم|Retail of oils and lubricants
+P6|51|البيع بالجملة والتجزئة لإطارات السيارات وتوابعها|Car tyres and related items
+P6|52|البيع بالجملة والتجزئة لبطاريات المركبات والشمعات وتوابعها|Vehicle batteries and spark plugs
+P7|53|البيع بالتجزئة للملابس الجاهزة الرجالية|Ready-made men's clothing
+P7|54|البيع بالتجزئة للملابس الجاهزة النسائية|Ready-made women's clothing
+P7|55|البيع بالتجزئة للملابس الجاهزة للأطفال|Ready-made children's clothing
+P7|56|البيع بالتجزئة للملابس الجاهزة للمحلات المشتركة|Ready-made clothing, mixed shops
+P7|57|البيع بالتجزئة للملابس الرياضية|Sportswear
+P7|58|البيع بالتجزئة للأحذية|Shoes
+P7|59|البيع بالتجزئة للكماليات وإكسسوارات الملابس|Clothing accessories
+P7|60|البيع بالتجزئة للحقائب|Bags
+P8|61|البيع بالتجزئة للقرطاسية والأدوات المكتبية والجرائد والمجلات (المكتبات)|Stationery, office supplies, newspapers and magazines
+P8|62|البيع بالتجزئة للكتب والمجلات والصحف والوسائل التعليمية المساعدة|Books, magazines and educational aids
+P8|63|البيع بالتجزئة للأدوات الفنية الخاصة بالرسم|Art and drawing supplies
+P9|64|الطباعة|Printing
+P9|65|أنشطة النسخ والتصوير|Copying and photocopying
+P9|66|أنشطة خدمات ما قبل الطباعة|Pre-press services
+P9|67|تجليد الكتب|Book binding
+P9|68|نشر الكتب الورقية والقواميس والأطالس والخرائط|Publishing paper books, dictionaries, atlases and maps
+P10|69|البيع بالتجزئة للشتلات الزراعية والنباتات (المشاتل)|Retail of seedlings and plants (nurseries)
+P10|70|البيع بالتجزئة للزهور والورود|Retail of flowers and roses
+P10|71|البيع بالتجزئة لبذور النباتات والأسمدة ومحسنات التربة|Seeds, fertilizers and soil improvers
+P10|72|بيع وتركيب العشب الصناعي|Artificial grass (sale and fitting)

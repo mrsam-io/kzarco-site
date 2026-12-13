@@ -2,12 +2,13 @@
 
 > Al Khazina Al Riyadiyah Information Technology Company (شركة الخزينة الريادية لتقنية المعلومات) is a Saudi information technology company, brand name KZARCO, commercial registration 4030528659. Its products are Mrsam (مرسام), an AI lab and software company, and Casho (كاشو), an online marketplace for Saudi Arabia with a shop, reels, live shows, auctions and trades.
 
-Website: https://kzarco.com (English) and https://kzarco.com/ar/ (Arabic). Contact: info@mrsam.io.
+Website: https://kzarco.com (English) and https://kzarco.com/ar/ (Arabic). Contact: support@kzarco.com.
 
 ## Pages
-- [About](https://kzarco.com/about/): the company, its name and how it operates
-- [Our businesses](https://kzarco.com/businesses/): Mrsam and Casho
-- [Activities](https://kzarco.com/activities/): registered and planned activities with ISIC4 codes; planned activities are subject to Ministry of Commerce approval
+- [About](https://kzarco.com/about/): who we are, the meaning of the name, vision, mission, values, approach, and governance and compliance commitments
+- [Our businesses](https://kzarco.com/businesses/): Mrsam and Casho, what they are, who they serve and what makes them different
+- [Activities](https://kzarco.com/activities/): registered and planned activities by sector; planned activities are subject to Ministry of Commerce approval
+- [Contact](https://kzarco.com/contact/): partnerships and investment, media and business enquiries
 
 ## Products
 - [Mrsam (مرسام)](https://mrsam.io/): AI lab and software company in Saudi Arabia
