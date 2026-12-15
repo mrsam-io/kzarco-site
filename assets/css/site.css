@@ -354,3 +354,6 @@ html[dir=rtl] .ftr__legal [dir=ltr]{text-align:end}
 @keyframes rv-show{to{opacity:1;transform:none}}
 
 .ptile .ps{width:220px;aspect-ratio:500/165}
+
+.ptile .pf{width:220px}
+@media (min-width:900px){.cards--3.cards--4{grid-template-columns:repeat(2,1fr)}}
