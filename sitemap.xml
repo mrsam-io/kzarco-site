@@ -70,4 +70,18 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://kzarco.com/ar/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kzarco.com/contact/"/>
   </url>
+  <url>
+    <loc>https://kzarco.com/foundation/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kzarco.com/foundation/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kzarco.com/ar/foundation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kzarco.com/foundation/"/>
+  </url>
+  <url>
+    <loc>https://kzarco.com/ar/foundation/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kzarco.com/foundation/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://kzarco.com/ar/foundation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kzarco.com/foundation/"/>
+  </url>
 </urlset>

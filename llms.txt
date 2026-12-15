@@ -7,6 +7,7 @@ Website: https://kzarco.com (English) and https://kzarco.com/ar/ (Arabic). Conta
 ## Pages
 - [About](https://kzarco.com/about/): who we are, the meaning of the name, vision, mission, values, approach, and governance and compliance commitments
 - [Our businesses](https://kzarco.com/businesses/): Mrsam, Casho and Sadu, what they are, who they serve and what makes them different
+- [Foundation](https://kzarco.com/foundation/): our foundation, which gives back to society; its first project is a free Quran app, in planning
 - [Activities](https://kzarco.com/activities/): registered and planned activities by sector; planned activities are subject to Ministry of Commerce approval
 - [Contact](https://kzarco.com/contact/): partnerships and investment, media and business enquiries
 
@@ -16,4 +17,4 @@ Website: https://kzarco.com (English) and https://kzarco.com/ar/ (Arabic). Conta
 - [Sadu (السدو)](https://alsadu.co/): shop for electrical, plumbing and plants, Arabic and English; online shop coming soon
 
 ## Foundation
-- Our foundation is KZARCO's way of giving back to society. Its first project, in planning and not yet released, is a free Quran app with the Quran, a home-screen widget showing a daily surah, and tajweed lessons: https://kzarco.com/businesses/#foundation
+- Our foundation is KZARCO's way of giving back to society. Its first project, in planning and not yet released, is a free Quran app with the Quran, a home-screen widget showing a daily surah, and tajweed lessons: https://kzarco.com/foundation/
