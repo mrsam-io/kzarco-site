@@ -157,7 +157,7 @@ def head(L, key, title, desc, path_en, path_ar, ld=None, noindex=False, og_alt=N
     if ar:
         h.append('<link rel="preload" href="/assets/fonts/readex-pro.woff2" as="font" type="font/woff2" crossorigin>')
     h.append(f'<script>{THEME_INLINE}</script>')
-    h.append('<link rel="stylesheet" href="/assets/css/site.css">')
+    h.append('<link rel="stylesheet" href="/assets/css/site.css?v=2">')
     h.append('<script src="/assets/theme.js" defer></script>')
     h.append('<script src="/assets/reveal.js" defer></script>')
     if ld:
