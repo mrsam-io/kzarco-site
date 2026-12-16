@@ -303,7 +303,7 @@ def build_home(L):
     title = T("KZARCO | Al Khazina Al Riyadiyah", "الخزينة الريادية | KZARCO")
     desc = T("Al Khazina Al Riyadiyah (KZARCO) is a Saudi company in technology and trade. Its products include Mrsam, an AI lab, and Casho, a live-commerce marketplace app.",
              "شركة الخزينة الريادية (KZARCO) شركة سعودية في التقنية والتجارة. من منتجاتها مرسام، مختبر الذكاء الاصطناعي، وكاشو، تطبيق سوق للتجارة بالبث المباشر.")
-    hero = f'''<section class="hero">{art("hero")}<div class="wrap"><p class="eyebrow">{T("Al Khazina Al Riyadiyah · KZARCO", "شركة الخزينة الريادية · KZARCO")}</p>
+    hero = f'''<section class="hero">{art("hero")}<div class="wrap"><p class="eyebrow">{T("Al Khazina Al Riyadiyah · KZARCO", "شركة الخزينة الريادية")}</p>
 <h1 class="display">{T("Technology for modern commerce.", "تقنية لتجارة عصرية.")}</h1>
 <p class="lead">{T("Al Khazina Al Riyadiyah is a Saudi company that combines technology and trade. Its products include Mrsam, an AI lab and software company, and Casho, a marketplace app for Saudi Arabia. Its planned trading activities cover many sectors, subject to approval.", "شركة الخزينة الريادية شركة سعودية تجمع بين التقنية والتجارة. من منتجاتها مرسام، مختبر للذكاء الاصطناعي وشركة برمجيات، وكاشو، تطبيق سوق للمملكة العربية السعودية. وتغطي أنشطتها التجارية المخطط لها قطاعات عديدة، رهنًا بالموافقة.")}</p>
 <p class="btns"><a class="btn btn--primary" href="{pre}/businesses/">{T("Our businesses", "أعمالنا")}</a><a class="btn" href="{pre}/contact/">{T("Contact us", "تواصل معنا")}</a></p></div></section>'''

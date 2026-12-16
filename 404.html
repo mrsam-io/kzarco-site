@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | KZARCO</title>
-<meta name="description" content="Page not found.">
+<title>Page not found (404) | KZARCO</title>
+<meta name="description" content="The page you requested could not be found.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -28,10 +28,33 @@
 <button class="themebtn" type="button" aria-pressed="false" aria-label="Switch to dark mode"><svg class="ti ti-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="ti ti-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 <a class="lang" href="/ar/" hreflang="ar" lang="ar">العربية</a>
 </div></header>
-<main id="main"><section class="sec nf"><div class="wrap">
-<div class="nf__b"><h1>Page not found.</h1><p class="lead">The page you asked for does not exist.</p><p class="btns"><a class="btn btn--primary" href="/">Go to the home page</a></p></div>
-<div class="nf__b" lang="ar" dir="rtl"><h1>الصفحة غير موجودة.</h1><p class="lead">الصفحة التي طلبتها غير موجودة.</p><p class="btns"><a class="btn" href="/ar/">الذهاب إلى الصفحة الرئيسية</a></p></div>
+<main id="main">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="s-slash" viewBox="0 0 424 237" overflow="visible"><path d="M213.8 0h209.7L193.6 237H0z" vector-effect="non-scaling-stroke"/></symbol></defs></svg>
+<section class="hero nf"><svg class="hart" viewBox="0 0 600 520" aria-hidden="true" focusable="false"><use class="a-fill" href="#s-slash" x="210" y="30" width="380" height="212"/><use class="a-line" href="#s-slash" x="150" y="120" width="380" height="212"/><use class="a-solid" href="#s-slash" x="372" y="300" width="150" height="84"/><use class="a-dash" href="#s-slash" x="40" y="250" width="300" height="168"/><path class="a-mark" d="M96 72v16M88 80h16M508 436v16M500 444h16M300 470v10M295 475h10"/></svg>
+<div class="wrap nf__w">
+<div class="nf__b" id="nf-en"><p class="eyebrow">Error 404 · Page not found</p><h1 class="display">This page could not be found.</h1>
+<p class="lead">The address you requested does not exist on the KZARCO website. The page may have been moved or removed, or the address may have been typed incorrectly.</p>
+<p class="nf__ref"><span>Requested address</span> <code dir="ltr" class="nf__path"></code></p>
+<p class="btns"><a class="btn btn--primary" href="/">Go to the home page</a><a class="btn" href="/businesses/">Our businesses</a><a class="btn" href="/contact/">Contact us</a></p></div>
+<div class="nf__b" id="nf-ar" lang="ar" dir="rtl"><p class="eyebrow">خطأ 404 · الصفحة غير موجودة</p><h1 class="display">تعذّر العثور على هذه الصفحة.</h1>
+<p class="lead">العنوان الذي طلبته غير موجود في موقع الخزينة الريادية. قد تكون الصفحة نُقلت أو أُزيلت، أو قد يكون العنوان مكتوباً بشكل غير صحيح.</p>
+<p class="btns"><a class="btn btn--primary" href="/ar/">الانتقال إلى الصفحة الرئيسية</a><a class="btn" href="/ar/businesses/">أعمالنا</a><a class="btn" href="/ar/contact/">تواصل معنا</a></p></div>
 </div></section></main>
+<style>
+.nf{padding-block:64px}.nf .nf__w{display:grid;gap:var(--s6)}
+.nf__b h1{max-width:16ch}.nf__b[lang=ar] h1{max-width:none}
+.nf__b+.nf__b{border-top:1px solid var(--rule);padding-top:var(--s5)}
+.nf__b+.nf__b h1{font-size:var(--fs-h1)}.nf__b+.nf__b .lead{font-size:var(--fs-body)}
+.nf--ar .nf__b:first-child{order:2}.nf--ar .nf__b:last-child{order:1;border-top:0;padding-top:0}
+.nf--ar .nf__b:last-child h1{font-size:var(--fs-display)}.nf--ar .nf__b:last-child .lead{font-size:var(--fs-lead)}
+.nf--ar .nf__b:first-child{border-top:1px solid var(--rule);padding-top:var(--s5)}
+.nf--ar .nf__b:first-child h1{font-size:var(--fs-h1)}.nf--ar .nf__b:first-child .lead{font-size:var(--fs-body)}
+.nf__ref{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);align-items:baseline;margin:0 0 var(--s4);padding:var(--s2) 0;border-block:1px solid var(--rule);font-size:var(--fs-small);color:var(--muted);max-width:60ch}
+.nf__ref span{text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:var(--fs-cap)}.nf__ref code{color:var(--head);font-size:var(--fs-small);overflow-wrap:anywhere}
+.nf .btns{display:flex;flex-wrap:wrap;gap:var(--s2)}
+@media(min-width:900px){.nf{min-height:560px;display:flex;align-items:center}.nf .nf__w{width:100%}}
+</style>
+<script>(function(){var p=location.pathname,c=document.querySelector('.nf__path');if(c)c.textContent=p+location.search;if(/^\/ar(\/|$)/.test(p))document.querySelector('.nf').classList.add('nf--ar')})();</script>
 <footer class="ftr"><div class="wrap">
 <div class="ftr__top"><div class="ftr__brand"><img src="/assets/img/kzarco-wordmark-white.svg" width="160" height="28" alt="KZARCO" loading="lazy"><p>Al Khazina Al Riyadiyah (KZARCO), a Saudi company in technology and trade.</p></div>
 <nav class="ftr__col" aria-label="Sitemap"><p class="ftr__h">Sitemap</p><ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/businesses/">Our businesses</a></li><li><a href="/foundation/">Foundation</a></li><li><a href="/activities/">Activities</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
